@@ -1,0 +1,168 @@
+/* --- Variáveis de Design e Configurações Globais --- */
+:root {
+  --primary-color: #0069d9; /* Azul Ford */
+  --primary-hover-color: #0056b3;
+  --background-light: #fdfdfd;
+  --text-dark: #212529;
+  --text-light: #6c757d;
+  --border-color: #dee2e6;
+  --border-radius: 12px;
+  --box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.5s;
+}
+
+/* Reset básico e fonte moderna */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden; /* Evita barras de rolagem na animação */
+}
+
+/* --- Layout Principal da Página --- */
+.principal {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* --- Lado Esquerdo (Imagem) --- */
+.img {
+  flex: 1; /* Ocupa 50% do espaço ou mais */
+  overflow: hidden; /* Esconde partes da imagem que sobrarem */
+  position: relative;
+  animation: slideInFromLeft var(--transition-speed) ease-out;
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  
+  /* Mude esta linha de 'cover' para 'contain' */
+  object-fit: contain; /* Garante que a imagem inteira seja visível */
+
+  transition: transform 0.4s ease;
+}
+
+.img:hover img {
+  transform: scale(1.05); /* Efeito de zoom sutil no hover */
+}
+
+/* --- Lado Direito (Login) --- */
+.container-right {
+  width: 45%;
+  max-width: 600px; /* Largura máxima para telas muito grandes */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  background: var(--background-light);
+  animation: slideInFromRight var(--transition-speed) ease-out;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Espaça logo, form e copyright */
+}
+
+/* --- Elementos do Formulário --- */
+.login-logo img {
+  max-width: 200px;
+  display: block;
+  margin: 0 auto 2rem auto;
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Estilizando os campos do Angular Material */
+.login-form mat-form-field {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* Estilizando o botão do Angular Material */
+.login-form button[mat-fab] {
+  background-color: var(--primary-color);
+  color: rgb(84, 46, 221);
+  border-radius: 50px; /* Botão em formato de pílula */
+  padding: 0 40px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 105, 217, 0.3);
+}
+
+.login-form button[mat-fab]:hover {
+  background-color: var(--primary-hover-color);
+  transform: translateY(-3px); /* Efeito de elevação */
+  box-shadow: 0 8px 20px rgba(0, 105, 217, 0.4);
+}
+
+.copyright {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+/* --- Animações de Entrada --- */
+@keyframes slideInFromLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* --- Responsividade para Tablets e Celulares --- */
+@media (max-width: 992px) {
+  .principal {
+    flex-direction: column;
+  }
+
+  /* Em telas menores, a imagem some para focar no formulário */
+  .img {
+    display: none;
+  }
+
+  .container-right {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    padding: 2rem;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+  }
+
+  .login-container {
+    justify-content: center; /* Centraliza o conteúdo na vertical */
+  }
+
+  .copyright {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,30 @@
+<app-menu></app-menu>
+
+
+
+<div class="card text-center welcome-card" *ngIf="showCard">
+    <div class="card-header d-flex justify-content-end">
+      <button type="button" class="close-btn" (click)="closeCard()">×</button>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Bem-vindo(a) ao Sistema Ford</h2>
+      <p class="card-text">Gerencie seus veículos conectados e acesse dados em tempo real</p>
+    </div>
+    <div class="text-center mt-4">
+      <button class="btn btn-primary" (click)="goToDashboard()">Ir para o Dashboard</button>
+    </div>
+</div>
+ 
+<div class="bottom-button" *ngIf="!showCard">
+  <button class="btn btn-primary" (click)="goToDashboard()">Ir para o Dashboard</button>
+</div>
+  
+  
+
+<!-- Imagem de fundo -->
+<div class="background-container">
+  <img src="ranger.png" alt="Imagem de fundo" class="background-img" />
+</div>
+
+
+
